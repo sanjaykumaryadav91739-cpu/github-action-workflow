@@ -1,2 +1,38 @@
+name: Deploy Spring Boot Application
+
 on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
 jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run Unit Tests
+        run: mvn test
+
+      - name: Build Application
+        run: mvn package -DskipTests
+
+      - name: Upload JAR File
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-management
+          path: target/*.jar
+
+      - name: Build Completed
+        run: echo "Spring Boot application built successfully"

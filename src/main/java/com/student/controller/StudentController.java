@@ -17,7 +17,7 @@ public class StudentController {
 
     @GetMapping("/hello")
     public String hello() {
-        return "Welcome to Student Management System";
+        return "Welcome to Student Management System and all of you";
     }
 
     @GetMapping("/students")
